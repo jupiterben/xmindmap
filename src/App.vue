@@ -4,7 +4,7 @@ import {
   ArrowDownToLine, ArrowUpFromLine, Check, ChevronDown, ChevronRight, Columns2, Copy, Download,
   FilePlus2, FileText, FolderOpen, GitBranch, Keyboard, ListTree, LoaderCircle, Maximize,
   Minus, Moon, Network, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen,
-  Plus, Redo2, Save, Search, Settings2, Sparkles, Sun, Trash2, Undo2, Upload, X,
+  Plus, Redo2, Save, SaveAll, Search, Settings2, Sparkles, Sun, Trash2, Undo2, Upload, X,
 } from 'lucide-vue-next'
 import IconButton from './components/IconButton.vue'
 import OutlineTree from './components/OutlineTree.vue'
@@ -324,6 +324,16 @@ async function save(): Promise<boolean> {
     return false
   }
 }
+async function saveAs() {
+  if (!isDesktop || busy.value) return
+  map.capture()
+  busy.value = true
+  try {
+    if (await store.saveToFileAs()) notify(`已另存为 ${fileBaseName(active.value.filePath ?? '')}`)
+  } catch (error) {
+    notify(error instanceof Error ? error.message : '文件保存失败', true)
+  } finally { busy.value = false }
+}
 function focusSearch() {
   leftOpen.value = true
   focusedPane.value = 'primary'
@@ -332,7 +342,7 @@ function focusSearch() {
 }
 const shortcutDialog = ref<InstanceType<typeof ShortcutSettings> | null>(null)
 const commandShortcuts = useCommandShortcuts(map.engine, {
-  save, search: focusSearch, insert: map.insert, command: map.command, zoomBy: map.zoomBy, fit: map.fit,
+  save, saveAs, search: focusSearch, insert: map.insert, command: map.command, zoomBy: map.zoomBy, fit: map.fit,
 }, aiShortcutValue)
 function searchNext() {
   if (!searchResults.value.length) return
@@ -476,6 +486,7 @@ onBeforeUnmount(() => {
         <IconButton :icon="Keyboard" label="快捷键" @click="shortcutDialog?.show()" />
         <IconButton :icon="uiTheme === 'dark' ? Sun : Moon" :label="uiTheme === 'dark' ? '切换到浅色' : '切换到深色'" @click="toggleUiTheme" />
         <IconButton :icon="Save" label="保存" @click="save" />
+        <IconButton v-if="isDesktop" :icon="SaveAll" label="另存为" :disabled="busy" @click="saveAs" />
         <button class="button new-button" :disabled="busy" title="新建导图" @click="requestNewDocument"><FilePlus2 :size="16" /><span>新建</span></button>
         <button v-if="isDesktop" class="button open-button" :disabled="busy" title="打开 .xmm / .smm / .json 文件" @click="openFile"><FolderOpen :size="16" /><span>打开</span></button>
         <button class="button import-button" :disabled="busy" @click="chooseImportFile"><Upload :size="16" /><span>导入</span></button>

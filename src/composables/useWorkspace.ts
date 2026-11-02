@@ -81,16 +81,8 @@ export function useWorkspace() {
     queueFileWrites()
   }
 
-  /** Saves the active document to its bound file, asking for a path when unbound. */
-  async function saveToFile(): Promise<boolean> {
-    if (!isDesktop) return false
-    const doc = active.value
-    if (!doc.filePath) {
-      const path = await pickDesktopSavePath(`${doc.title}.xmm`)
-      if (!path) return false
-      doc.filePath = path
-    }
-    const path = doc.filePath
+  /** Writes the document to an already chosen path, unbinding it when the write fails. */
+  async function writeToPath(doc: MapDocument, path: string): Promise<void> {
     // Normalize before binding so later engine render events compare equal and are not
     // mistaken for edits.
     doc.root = validateTree(doc.root)
@@ -104,6 +96,29 @@ export function useWorkspace() {
       throw new Error(`文件保存失败：${reason instanceof Error ? reason.message : String(reason)}`)
     }
     flush()
+  }
+
+  /** Saves the active document to its bound file, asking for a path when unbound. */
+  async function saveToFile(): Promise<boolean> {
+    if (!isDesktop) return false
+    const doc = active.value
+    if (!doc.filePath) {
+      const path = await pickDesktopSavePath(`${doc.title}.xmm`)
+      if (!path) return false
+      doc.filePath = path
+    }
+    await writeToPath(doc, doc.filePath)
+    return true
+  }
+
+  /** Saves the active document to a newly chosen file and binds it as the save target. */
+  async function saveToFileAs(): Promise<boolean> {
+    if (!isDesktop) return false
+    const doc = active.value
+    const path = await pickDesktopSavePath(`${doc.title}.xmm`)
+    if (!path) return false
+    doc.filePath = path
+    await writeToPath(doc, path)
     return true
   }
 
@@ -175,5 +190,5 @@ export function useWorkspace() {
     document.removeEventListener('visibilitychange', onVisibility)
   })
 
-  return { workspace, active, saved, error, loaded: ref(true), updateRoot, add, duplicate, remove, select, rename, importDocument, touch, flush, saveToFile, hasUnsavedChanges, rawBackup, setCapture: (_callback: () => void) => {} }
+  return { workspace, active, saved, error, loaded: ref(true), updateRoot, add, duplicate, remove, select, rename, importDocument, touch, flush, saveToFile, saveToFileAs, hasUnsavedChanges, rawBackup, setCapture: (_callback: () => void) => {} }
 }

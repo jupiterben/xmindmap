@@ -121,6 +121,7 @@ export function useVsCodeWorkspace() {
     select: (_id: string) => {},
     remove: () => {},
     saveToFile: async () => false,
+    saveToFileAs: async () => false,
     // VS Code owns the document dirty state and its native save prompts.
     hasUnsavedChanges: (_id?: string) => false,
     rawBackup: () => serializeDocument(active.value),

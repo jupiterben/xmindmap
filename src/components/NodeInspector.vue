@@ -33,6 +33,8 @@ const markdownPath = computed(() => {
 })
 const colors = ['#365edc', '#257763', '#a9456c', '#d0a333', '#3e4653', '#ffffff']
 const templates = computed(() => nodeStyleTemplates(props.theme))
+const headingTemplates = computed(() => templates.value.filter((template) => template.group === 'heading'))
+const styleTemplates = computed(() => templates.value.filter((template) => template.group === 'style'))
 
 function isTemplateActive(template: NodeStyleTemplate) {
   if (!props.nodes.length) return false
@@ -91,8 +93,15 @@ function chooseImage(event: Event) {
   <template v-else>
     <div class="inspector-section">
       <div class="section-label">样式模板 <span>{{ nodes.length > 1 ? `应用到 ${nodes.length} 项` : '一键套用' }}</span></div>
+      <div class="template-group-label">标题层级</div>
+      <div class="style-template-grid heading-grid" role="group" aria-label="标题层级模板">
+        <button v-for="template in headingTemplates" :key="template.id" type="button" class="style-template" :class="{ chosen: isTemplateActive(template) }" :aria-pressed="isTemplateActive(template)" :aria-label="`应用样式模板 ${template.label}`" :title="template.label" @click="emit('styleTemplate', template.style)">
+          <span class="style-template-sample" :style="sampleStyle(template)"><span>{{ template.label }}</span></span>
+        </button>
+      </div>
+      <div class="template-group-label">快速样式</div>
       <div class="style-template-grid" role="group" aria-label="节点样式模板">
-        <button v-for="template in templates" :key="template.id" type="button" class="style-template" :class="{ chosen: isTemplateActive(template) }" :aria-pressed="isTemplateActive(template)" :aria-label="`应用样式模板 ${template.label}`" :title="template.label" @click="emit('styleTemplate', template.style)">
+        <button v-for="template in styleTemplates" :key="template.id" type="button" class="style-template" :class="{ chosen: isTemplateActive(template) }" :aria-pressed="isTemplateActive(template)" :aria-label="`应用样式模板 ${template.label}`" :title="template.label" @click="emit('styleTemplate', template.style)">
           <span class="style-template-sample" :style="sampleStyle(template)"><span>Aa</span></span>
           <span class="style-template-label">{{ template.label }}</span>
         </button>

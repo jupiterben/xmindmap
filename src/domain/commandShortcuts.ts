@@ -9,12 +9,13 @@ export const COMMANDS = [
   { id: 'remove', label: '删除节点', default: 'Del|Backspace', scope: 'canvas' },
   { id: 'undo', label: '撤销', default: 'Control+z', scope: 'canvas' },
   { id: 'redo', label: '重做', default: 'Control+y', scope: 'canvas' },
-  { id: 'moveUp', label: '上移节点', default: 'Control+Up', scope: 'canvas' },
-  { id: 'moveDown', label: '下移节点', default: 'Control+Down', scope: 'canvas' },
+  { id: 'moveUp', label: '上移节点', default: 'PageUp', scope: 'canvas' },
+  { id: 'moveDown', label: '下移节点', default: 'PageDown', scope: 'canvas' },
   { id: 'zoomIn', label: '放大', default: 'Control+=', scope: 'canvas' },
   { id: 'zoomOut', label: '缩小', default: 'Control+-', scope: 'canvas' },
   { id: 'fit', label: '适应画布', default: 'Control+i', scope: 'canvas' },
   { id: 'save', label: '保存', default: 'Control+s', scope: 'global' },
+  { id: 'saveAs', label: '另存为', default: '', scope: 'global' },
   { id: 'search', label: '搜索', default: 'Control+f', scope: 'global' },
 ] as const
 
@@ -25,12 +26,13 @@ const MODIFIERS = ['Control', 'Alt', 'Shift'] as const
 const KEY_CODES: Record<string, number> = {
   Backspace: 8, Tab: 9, Enter: 13, Shift: 16, Control: 17, Alt: 18,
   Left: 37, Up: 38, Right: 39, Down: 40, Insert: 45, Del: 46,
+  PageUp: 33, PageDown: 34,
   '=': 187, '-': 189, '/': 191,
 }
 for (let index = 0; index <= 9; index++) KEY_CODES[String(index)] = index + 48
 for (let index = 0; index < 26; index++) KEY_CODES[String.fromCharCode(97 + index)] = index + 65
 
-const PLAIN_KEYS = new Set(['Tab', 'Enter', 'Backspace', 'Del', 'Insert', 'Left', 'Up', 'Right', 'Down'])
+const PLAIN_KEYS = new Set(['Tab', 'Enter', 'Backspace', 'Del', 'Insert', 'Left', 'Up', 'Right', 'Down', 'PageUp', 'PageDown'])
 const RESERVED = new Set(['Control+a', 'Control+c', 'Control+x', 'Control+v', 'Control+l', 'Control+g', 'Control+Enter', '/'])
 
 export function defaultShortcuts(): ShortcutMap {
@@ -67,6 +69,7 @@ function codeToKey(code: string): string {
   const named: Record<string, string> = {
     Tab: 'Tab', Enter: 'Enter', Backspace: 'Backspace', Delete: 'Del', Insert: 'Insert',
     ArrowLeft: 'Left', ArrowUp: 'Up', ArrowRight: 'Right', ArrowDown: 'Down',
+    PageUp: 'PageUp', PageDown: 'PageDown',
     Equal: '=', Minus: '-', Slash: '/',
   }
   return named[code] || ''

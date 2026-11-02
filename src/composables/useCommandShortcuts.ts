@@ -10,6 +10,7 @@ export function useCommandShortcuts(
   engine: ShallowRef<{ keyCommand: KeyCommandApi } | null>,
   actions: {
     save: () => void
+    saveAs: () => void
     search: () => void
     insert: (kind: 'child' | 'sibling' | 'parent') => void
     command: (command: 'BACK' | 'FORWARD' | 'REMOVE_NODE' | 'UP_NODE' | 'DOWN_NODE') => void
@@ -25,6 +26,7 @@ export function useCommandShortcuts(
 
   function run(id: CommandId) {
     if (id === 'save') actions.save()
+    else if (id === 'saveAs') actions.saveAs()
     else if (id === 'search') actions.search()
     else if (id === 'insertChild') actions.insert('child')
     else if (id === 'insertSibling') actions.insert('sibling')
