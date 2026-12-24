@@ -10,6 +10,8 @@ const completion = (reply: string, topics: string[]) => ({
 async function open(page: Page) {
   await page.goto('/')
   await expect(page.getByText('正在打开导图')).toBeHidden()
+  await expect(page.getByRole('complementary', { name: 'AI 对话' })).toBeHidden()
+  await page.getByRole('button', { name: 'AI 对话', exact: true }).click()
   await expect(page.getByRole('complementary', { name: 'AI 对话' })).toBeVisible()
   await expect(page.locator('.ai-chat-target')).toContainText('产品设计')
 }
@@ -88,7 +90,7 @@ test('chat is persistent, saves key without model, discovers models and only exp
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('test-session-key')
   await page.reload()
   await expect(page.locator('.outline-row')).toHaveCount(20)
-  await expect(page.getByRole('complementary', { name: 'AI 对话' })).toBeVisible()
+  await expect(page.getByRole('complementary', { name: 'AI 对话' })).toBeHidden()
 })
 
 test('clarification stays conversational and automatic expansion can be disabled', async ({ page }) => {

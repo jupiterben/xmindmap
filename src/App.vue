@@ -134,7 +134,7 @@ const searchIndex = ref(0)
 const aiTarget = ref<AiExpansionTarget | null>(null)
 const aiMap = ref<AiMapContext | null>(null)
 const aiChatPanel = ref<InstanceType<typeof AiChatPanel> | null>(null)
-const aiPanelOpen = ref(true)
+const aiPanelOpen = ref(false)
 function openAi() {
   aiPanelOpen.value = true
   aiChatPanel.value?.focusInput()

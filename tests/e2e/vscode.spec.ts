@@ -179,9 +179,14 @@ test('quick icons sync to VS Code and survive host document reload', async ({ pa
   await expect(page.locator('.smm-node-container svg').filter({ has: page.locator('path[fill="#FA8D2E"]') })).toHaveCount(1)
 })
 
+async function openAi(page: Page) {
+  await page.getByRole('button', { name: 'AI 对话', exact: true }).click()
+  await expect(page.getByRole('complementary', { name: 'AI 对话' })).toBeVisible()
+}
+
 test('VS Code persistent chat uses host models and automatically synchronizes expansion to the file', async ({ page }) => {
   await boot(page)
-  await expect(page.getByRole('complementary', { name: 'AI 对话' })).toBeVisible()
+  await openAi(page)
   await expect(page.getByLabel('对话模型').locator('option[value="other-model"]')).toHaveCount(1)
   await page.getByLabel('对话模型').selectOption('other-model')
   expect(await page.evaluate(() => JSON.parse(window.__testHost.text).root.children.length)).toBe(0)
@@ -199,6 +204,7 @@ test('VS Code persistent chat uses host models and automatically synchronizes ex
 
 test('VS Code document replacement cancels AI generation and cannot insert into the new document', async ({ page }) => {
   await boot(page)
+  await openAi(page)
   await page.evaluate(() => { window.__testHost.aiHold = true })
   await page.getByLabel('AI 对话消息').fill('扩展')
   await page.getByRole('button', { name: '发送', exact: true }).click()
@@ -238,6 +244,7 @@ test('VS Code AI shortcut is configurable through host storage without a model o
 
 test('VS Code AI panel options persist through host storage', async ({ page }) => {
   await boot(page)
+  await openAi(page)
   await page.getByRole('button', { name: '展开 AI 回复', exact: true }).click()
   await page.getByRole('button', { name: 'AI 连接设置', exact: true }).click()
   await page.getByLabel('回复后自动扩展当前节点').uncheck()

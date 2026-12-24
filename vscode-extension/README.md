@@ -4,7 +4,7 @@
 
 ## 安装
 
-在 VS Code 扩展视图菜单中选择 **Install from VSIX / 从 VSIX 安装**，选择本目录构建出的 `xmindmap-0.1.2.vsix`。
+在 VS Code 扩展视图菜单中选择 **Install from VSIX / 从 VSIX 安装**，选择本目录构建出的 `xmindmap-0.1.3.vsix`。
 
 Marketplace 发布者 ID 为 `infloop`。本地安装仍可使用本目录构建出的 VSIX。
 
@@ -18,7 +18,7 @@ Marketplace 发布者 ID 为 `infloop`。本地安装仍可使用本目录构建
 - 文件菜单的“重新打开编辑器 / Reopen Editor With”可以切回文本编辑器。
 - 导入和复制会弹出新文件保存对话框，不会替换当前文件。
 - JSON、Markdown、PNG、SVG 导出通过系统保存对话框完成，取消不会写入。
-- 页面右侧常驻 AI 对话，小屏位于画布下方；点击齿轮配置 Key 后自动获取模型，下拉框快捷切换模型。发送对话后自动追加原节点的子主题，支持按轮撤销和停止请求。
+- AI 对话默认关闭，打开后位于页面右侧，小屏位于画布下方；点击齿轮配置 Key 后自动获取模型，下拉框快捷切换模型。发送对话后自动追加原节点的子主题，支持按轮撤销和停止请求。
 
 ### AI 配置与隐私
 
@@ -65,7 +65,7 @@ npm run package
 vscode-extension/
   dist/extension.cjs          # TypeScript 扩展宿主 bundle
   webview/                   # 共享编辑器的离线静态资源
-  xmindmap-0.1.2.vsix         # 可安装的插件包
+  xmindmap-0.1.3.vsix         # 可安装的插件包
 ```
 
 ## 开发
@@ -76,11 +76,11 @@ vscode-extension/
 
 ## 自动发布
 
-推送标签 `v*` 且与 `package.json` 的 `version` 一致时，GitHub Actions 会打包并发布到 Visual Studio Marketplace 和 Open VSX（Cursor 扩展市场）。例如当前版本是 `0.1.2` 时：
+推送标签 `v*` 且与 `package.json` 的 `version` 一致时，GitHub Actions 会打包并发布到 Visual Studio Marketplace 和 Open VSX（Cursor 扩展市场）。例如当前版本是 `0.1.3` 时：
 
 ```sh
-git tag v0.1.2
-git push origin v0.1.2
+git tag v0.1.3
+git push origin v0.1.3
 ```
 
 在仓库 Settings → Secrets and variables → Actions 中添加：
